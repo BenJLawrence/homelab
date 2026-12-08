@@ -126,7 +126,7 @@ spec:
             - {name: redis,     mountPath: /redis-data}
       volumes:
         - name: library
-          persistentVolumeClaim: {claimName: romm-library}
+          persistentVolumeClaim: {claimName: nas-romm-library}
         - name: resources
           persistentVolumeClaim: {claimName: romm-resources}
         - name: assets
