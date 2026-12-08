@@ -8,3 +8,35 @@ spec:
   resources:
     requests:
       storage: 10Gi      # metadata and artwork grow with library size
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nas-jellyfin-media
+spec:
+  capacity:
+    storage: 8Ti
+  accessModes: ["ReadWriteMany"]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  mountOptions:
+    - nfsvers=3
+    - nolock
+    - hard
+    - noatime
+  nfs:
+    server: 192.168.1.58
+    path: /volume1/media
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nas-jellyfin-media
+  namespace: jellyfin
+spec:
+  accessModes: ["ReadWriteMany"]
+  storageClassName: ""
+  volumeName: nas-jellyfin-media
+  resources:
+    requests:
+      storage: 8Ti

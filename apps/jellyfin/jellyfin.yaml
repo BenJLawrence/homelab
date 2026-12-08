@@ -84,9 +84,10 @@ spec:
           # emptyDir:
           #   sizeLimit: 10Gi
         - name: media
-          hostPath:
-            path: /srv/media
-            type: Directory
+          persistentVolumeClaim: {claimName: nas-jellyfin-media}
+          # hostPath:
+          #   path: /srv/media
+          #   type: Directory
         - name: cache
           emptyDir:
             sizeLimit: 10Gi
