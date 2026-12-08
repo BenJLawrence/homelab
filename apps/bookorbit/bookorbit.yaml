@@ -28,12 +28,12 @@ spec:
         app: bookorbit
     spec:
       enableServiceLinks: false
-      initContainers:
-        - name: fix-data-perms
-          image: busybox:1.36
-          command: ["sh", "-c", "chown -R 1000:1000 /data"]
-          volumeMounts:
-            - {name: data, mountPath: /data}
+      # initContainers:
+      #   - name: fix-data-perms
+      #     image: busybox:1.36
+      #     command: ["sh", "-c", "chown -R 1000:1000 /data"]
+      #     volumeMounts:
+      #       - {name: data, mountPath: /data}
       # nodeSelector:
       #   kubernetes.io/hostname: <node-name>
       containers:
@@ -60,8 +60,8 @@ spec:
               valueFrom: {secretKeyRef: {name: bookorbit-secrets, key: SETUP_BOOTSTRAP_TOKEN}}
             - name: LIBRARY_BROWSE_ROOT
               value: /books
-            - name: BOOKORBIT_FIX_PERMISSIONS
-              value: "false"                           # the NAS manages ownership of /books
+            # - name: BOOKORBIT_FIX_PERMISSIONS
+            #   value: "false"                           # the NAS manages ownership of /books
             - name: NODE_MAX_OLD_SPACE_SIZE
               value: "1024"
           readinessProbe:
