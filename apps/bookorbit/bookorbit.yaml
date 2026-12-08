@@ -28,6 +28,12 @@ spec:
         app: bookorbit
     spec:
       enableServiceLinks: false
+      initContainers:
+        - name: fix-data-perms
+          image: busybox:1.36
+          command: ["sh", "-c", "chown -R 1000:1000 /data"]
+          volumeMounts:
+            - {name: data, mountPath: /data}
       # nodeSelector:
       #   kubernetes.io/hostname: <node-name>
       containers:
