@@ -20,7 +20,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: romm-library-nas
+  name: nas-romm-library
   namespace: romm
 spec:
   accessModes: ["ReadWriteMany"]
