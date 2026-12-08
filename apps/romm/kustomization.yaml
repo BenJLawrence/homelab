@@ -6,3 +6,4 @@ resources:
   - mariadb.yaml
   - romm.yaml
   - ingress.yaml
+  - storage-nas.yaml
