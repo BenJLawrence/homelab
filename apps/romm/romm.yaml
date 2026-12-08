@@ -78,7 +78,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: romm
-          image: rommapp/romm:5.4.1      # pin to a real release tag
+          image: rommapp/romm:5.5.1      # pin to a real release tag
           env:
             - name: DB_HOST
               value: romm-db
