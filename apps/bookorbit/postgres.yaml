@@ -30,6 +30,9 @@ spec:
       #   kubernetes.io/hostname: <node-name>
       containers:
         - name: postgres
+          privleged: true
+          securityContext:
+            privileged: true
           image: pgvector/pgvector:pg18
           env:
             - name: POSTGRES_USER
