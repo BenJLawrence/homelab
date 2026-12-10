@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nas-arr-downloads
+spec:
+  capacity: {storage: 500Gi}
+  accessModes: ["ReadWriteMany"]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  mountOptions: [nfsvers=3, hard, noatime]
+  nfs:
+    server: 192.168.1.58
+    path: /volume1/downloads
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: arr-downloads
+  namespace: arr
+spec:
+  accessModes: ["ReadWriteMany"]
+  storageClassName: ""
+  volumeName: nas-arr-downloads
+  resources: {requests: {storage: 500Gi}}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nas-arr-media
+spec:
+  capacity: {storage: 1Ti}
+  accessModes: ["ReadWriteMany"]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  mountOptions: [nfsvers=3, hard, noatime]
+  nfs:
+    server: 192.168.1.58
+    path: /volume1/media          # same export Jellyfin already uses
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: arr-media
+  namespace: arr
+spec:
+  accessModes: ["ReadWriteMany"]
+  storageClassName: ""
+  volumeName: nas-arr-media
+  resources: {requests: {storage: 1Ti}}
