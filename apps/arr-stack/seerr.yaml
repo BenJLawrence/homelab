@@ -31,7 +31,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: seerr
-          image: ghcr.io/seerr-team/seerr:3.5.2   # check the releases page for the current stable tag
+          image: ghcr.io/seerr-team/seerr:latest  # check the releases page for the current stable tag
           env:
             - {name: TZ, value: America/Chicago}
           ports: [{containerPort: 5055}]
