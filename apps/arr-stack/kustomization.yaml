@@ -7,5 +7,5 @@ resources:
   - prowlarr.yaml
   - sonarr.yaml
   - radarr.yaml
-  - jellyseerr.yaml
+  - seerr.yaml
   - ingress.yaml
