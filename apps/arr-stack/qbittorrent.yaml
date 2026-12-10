@@ -38,6 +38,7 @@ spec:
             - {name: PGID, value: "1000"}
             - {name: TZ, value: America/Chicago}
             - {name: WEBUI_PORT, value: "8080"}
+            - {name: QBITTORRENT__WEBUI_HOST_HEADER_VALIDATION_ENABLED, value: "false"}
           ports:
             - {containerPort: 8080}
           resources:
