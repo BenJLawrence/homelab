@@ -50,3 +50,29 @@ spec:
           persistentVolumeClaim: {claimName: qbittorrent-config}
         - name: downloads
           persistentVolumeClaim: {claimName: arr-downloads}
+---
+# Peer traffic: k3s ServiceLB (klipper) binds 6881 on the node(s).
+# Forward TCP+UDP 6881 on your router to the node IP for incoming connections.
+# Delete this Service if you only want outbound connections.
+apiVersion: v1
+kind: Service
+metadata:
+  name: qbittorrent-torrent
+  namespace: qbittorrent
+  labels:
+    app.kubernetes.io/name: qbittorrent
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Local
+  selector:
+    app.kubernetes.io/name: qbittorrent
+  ports:
+    - name: torrent-tcp
+      port: 6881
+      targetPort: torrent-tcp
+      protocol: TCP
+    - name: torrent-udp
+      port: 6881
+      targetPort: torrent-udp
+      protocol: UDP
+ 
