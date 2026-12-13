@@ -33,8 +33,9 @@ spec:
       containers:
         - name: gluetun
           image: qmcgaw/gluetun:latest    # pin an exact tag once this works
+          privleged: true
           securityContext:
-            capabilities:
+              privileged: true
               add: ["NET_ADMIN"]
           env:
             - {name: FIREWALL, value: "off"}
@@ -51,10 +52,11 @@ spec:
             - {name: dev-net-tun, mountPath: /dev/net/tun}
           resources: {requests: {cpu: 100m, memory: 128Mi}}
         - name: qbittorrent
-          image: lscr.io/linuxserver/qbittorrent:latest
+          privleged: true
           securityContext:
-            capabilities:
+              privileged: true
               add: ["NET_ADMIN"]
+          image: lscr.io/linuxserver/qbittorrent:latest
           env:
             - {name: PUID, value: "1000"}
             - {name: PGID, value: "1000"}
