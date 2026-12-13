@@ -52,6 +52,9 @@ spec:
           resources: {requests: {cpu: 100m, memory: 128Mi}}
         - name: qbittorrent
           image: lscr.io/linuxserver/qbittorrent:latest
+          securityContext:
+            capabilities:
+              add: ["NET_ADMIN"]
           env:
             - {name: PUID, value: "1000"}
             - {name: PGID, value: "1000"}
