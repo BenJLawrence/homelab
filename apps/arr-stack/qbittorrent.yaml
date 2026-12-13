@@ -38,6 +38,7 @@ spec:
               privileged: true
               add: ["NET_ADMIN"]
           env:
+            - {name: WIREGUARD_MTU, value: "1280"}
             - {name: VPN_INTERFACE, value: "tun0"}
             - {name: WIREGUARD_IMPLEMENTATION, value: "userspace"}
             - {name: FIREWALL, value: "off"}
