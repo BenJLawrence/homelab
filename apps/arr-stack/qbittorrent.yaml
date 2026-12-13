@@ -31,17 +31,32 @@ spec:
     spec:
       enableServiceLinks: false
       containers:
+        - name: gluetun
+          image: qmcgaw/gluetun:latest    # pin an exact tag once this works
+          securityContext:
+            capabilities:
+              add: ["NET_ADMIN"]
+          env:
+            - {name: VPN_SERVICE_PROVIDER, value: "surfshark"}
+            - {name: VPN_TYPE, value: "wireguard"}
+            - name: WIREGUARD_PRIVATE_KEY
+              valueFrom: {secretKeyRef: {name: gluetun-surfshark, key: WIREGUARD_PRIVATE_KEY}}
+            - {name: SERVER_COUNTRIES, value: "United States"}   # adjust to taste
+            - {name: FIREWALL_OUTBOUND_SUBNETS, value: "10.42.0.0/16,10.43.0.0/16"}  # pod + service CIDR, so qBittorrent/Radarr can still reach it
+          ports:
+            - {containerPort: 8080}   # Gluetun doesn't use this, just documents what's reachable through the pod IP
+          volumeMounts:
+            - {name: dev-net-tun, mountPath: /dev/net/tun}
+          resources: {requests: {cpu: 100m, memory: 128Mi}}
         - name: qbittorrent
-          image: lscr.io/linuxserver/qbittorrent:latest   # pin an exact tag once you confirm it works
+          image: lscr.io/linuxserver/qbittorrent:latest
           env:
             - {name: PUID, value: "1000"}
             - {name: PGID, value: "1000"}
             - {name: TZ, value: America/Chicago}
             - {name: WEBUI_PORT, value: "8080"}
-          ports:
-            - {containerPort: 8080}
-          resources:
-            requests: {cpu: 100m, memory: 256Mi}
+            - {name: QBITTORRENT__WEBUI_HOST_HEADER_VALIDATION_ENABLED, value: "false"}
+          resources: {requests: {cpu: 100m, memory: 256Mi}}
           volumeMounts:
             - {name: config, mountPath: /config}
             - {name: downloads, mountPath: /data/torrents}
@@ -50,3 +65,5 @@ spec:
           persistentVolumeClaim: {claimName: qbittorrent-config}
         - name: downloads
           persistentVolumeClaim: {claimName: arr-downloads}
+        - name: dev-net-tun
+          hostPath: {path: /dev/net/tun}
