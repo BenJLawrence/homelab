@@ -38,6 +38,8 @@ spec:
               privileged: true
               add: ["NET_ADMIN"]
           env:
+            - {name: VPN_INTERFACE, value: "tun0"}
+            - {name: WIREGUARD_IMPLEMENTATION, value: "userspace"}
             - {name: FIREWALL, value: "off"}
             - {name: VPN_SERVICE_PROVIDER, value: "surfshark"}
             - {name: VPN_TYPE, value: "wireguard"}
