@@ -39,6 +39,7 @@ spec:
           env:
             - {name: VPN_SERVICE_PROVIDER, value: "surfshark"}
             - {name: VPN_TYPE, value: "wireguard"}
+            - {name: WIREGUARD_ADDRESSES, value: "10.14.0.2/16"}
             - name: WIREGUARD_PRIVATE_KEY
               valueFrom: {secretKeyRef: {name: gluetun-surfshark, key: WIREGUARD_PRIVATE_KEY}}
             - {name: SERVER_COUNTRIES, value: "United States"}   # adjust to taste
