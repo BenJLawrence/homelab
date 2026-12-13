@@ -37,6 +37,7 @@ spec:
             capabilities:
               add: ["NET_ADMIN"]
           env:
+            - {name: FIREWALL, value: "off"}
             - {name: VPN_SERVICE_PROVIDER, value: "surfshark"}
             - {name: VPN_TYPE, value: "wireguard"}
             - {name: WIREGUARD_ADDRESSES, value: "10.14.0.2/16"}
