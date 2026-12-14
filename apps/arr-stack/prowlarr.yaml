@@ -31,6 +31,9 @@ spec:
       enableServiceLinks: false
       containers:
         - name: prowlarr
+          privleged: true
+          securityContext:
+            privileged: true
           image: lscr.io/linuxserver/prowlarr:latest
           env:
             - {name: PUID, value: "1000"}
