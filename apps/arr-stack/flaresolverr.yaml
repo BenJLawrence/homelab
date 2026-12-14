@@ -34,7 +34,7 @@ spec:
           ports: [{containerPort: 8191}]
           resources:
             requests: {cpu: 200m, memory: 512Mi}  # it runs a real headless browser, give it a bit more than the other small apps
-            limits: {memory: 1Gi}
+            limits: {memory: 2Gi}
           readinessProbe:
             httpGet: {path: /, port: 8191}
             initialDelaySeconds: 15
