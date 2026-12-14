@@ -38,8 +38,16 @@ spec:
             - {name: PGID, value: "1000"}
             - {name: TZ, value: America/Chicago}
             - {name: WEBUI_PORT, value: "8080"}
+            - name: TORRENTING_PORT
+              value: "6881"
           ports:
             - {containerPort: 8080}
+            - name: torrent-tcp
+              containerPort: 6881
+              protocol: TCP
+            - name: torrent-udp
+              containerPort: 6881
+              protocol: UDP
           resources:
             requests: {cpu: 100m, memory: 256Mi}
           volumeMounts:
