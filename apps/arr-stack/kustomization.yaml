@@ -9,3 +9,4 @@ resources:
   - radarr.yaml
   - seerr.yaml
   - ingress.yaml
+  - flaresolverr.yaml
