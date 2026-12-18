@@ -1,0 +1,47 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: arr-admin
+  namespace: arr
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: sonarr.draggle-labs.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: sonarr, port: {number: 80}}
+    - host: radarr.draggle-labs.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: radarr, port: {number: 80}}
+    - host: prowlarr.draggle-labs.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: prowlarr, port: {number: 80}}
+    - host: qbit.draggle-labs.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: qbittorrent, port: {number: 8080}}
+  tls:
+    - hosts: [sonarr.draggle-labs.net]
+      secretName: sonarr-draggle-labs-net-tls
+    - hosts: [radarr.draggle-labs.net]
+      secretName: radarr-draggle-labs-net-tls
+    - hosts: [prowlarr.draggle-labs.net]
+      secretName: prowlarr-draggle-labs-net-tls
+    - hosts: [qbit.draggle-labs.net]
+      secretName: qbit-draggle-labs-net-tls
