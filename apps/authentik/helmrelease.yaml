@@ -13,6 +13,18 @@ metadata:
   name: authentik
   namespace: authentik
 spec:
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: authentik-server
+            patch: |
+              - op: add
+                path: /spec/template/spec/containers/0/securityContext
+                value:
+                  appArmorProfile:
+                    type: Unconfined
   interval: 1h
   timeout: 10m
   chart:
