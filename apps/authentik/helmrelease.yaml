@@ -1,0 +1,43 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: authentik
+  namespace: authentik
+spec:
+  interval: 1h
+  url: https://charts.goauthentik.io
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: authentik
+  namespace: authentik
+spec:
+  interval: 1h
+  timeout: 10m
+  chart:
+    spec:
+      chart: authentik
+      version: "2026.11.1"        # pin to the exact current version, Renovate will bump it
+      sourceRef:
+        kind: HelmRepository
+        name: authentik
+  values:
+    global:
+      envFrom:
+        - secretRef:
+            name: authentik-env
+    postgresql:
+      enabled: false
+    server:
+      ingress:
+        enabled: true
+        ingressClassName: traefik
+        annotations:
+          cert-manager.io/cluster-issuer: letsencrypt-prod
+        hosts:
+          - login.draggle-labs.net
+        tls:
+          - secretName: login-draggle-labs-net-tls
+            hosts:
+              - login.draggle-labs.net

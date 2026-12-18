@@ -1,0 +1,3 @@
+Encryption:
+1. get agekey
+2. `sops --encrypt --age <key> --encrypted-regex '^(data|stringData)$' --in-place <path>`

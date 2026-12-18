@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: authentik-db
+  namespace: authentik
+spec:
+  serviceName: authentik-db
+  replicas: 1
+  selector:
+    matchLabels: {app: authentik-db}
+  template:
+    metadata:
+      labels: {app: authentik-db}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: postgres
+          privleged: true
+          securityContext:
+            privileged: true
+          image: postgres:17-alpine
+          env:
+            - {name: POSTGRES_USER, value: authentik}
+            - {name: POSTGRES_DB, value: authentik}
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: authentik-env, key: AUTHENTIK_POSTGRESQL__PASSWORD}
+          ports:
+            - {containerPort: 5432, name: pg}
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-h", "127.0.0.1", "-U", "authentik"]
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: local-path
+        resources:
+          requests:
+            storage: 5Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: authentik-db
+  namespace: authentik
+spec:
+  selector: {app: authentik-db}
+  ports:
+    - {port: 5432, targetPort: 5432}
